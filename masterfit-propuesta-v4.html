@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Digital — Master Fit · Agencia Estrategia Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --r:#C8000A;--bk:#070707;--d1:#111;--d2:#181818;--d3:#222;
+  --g1:#282828;--g2:#383838;--wh:#F2F2F2;--w2:#B0B0B0;--w3:#666;
+  --gr:#16A34A;--yw:#B45309;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bk);color:var(--wh);font-family:'Barlow',sans-serif;}
+a{text-decoration:none;color:inherit;}
+
+/* HEADER */
+.hdr{background:var(--d1);border-bottom:4px solid var(--r);padding:32px 56px;
+  display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;}
+.hdr::after{content:'PROPUESTA';position:absolute;right:-10px;top:50%;transform:translateY(-50%);
+  font-family:'Bebas Neue',sans-serif;font-size:130px;color:rgba(200,0,10,.045);pointer-events:none;}
+.hdr-logo{position:relative;z-index:1;}
+.hdr-logo-name{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--w3);margin-bottom:4px;}
+.hdr-logo-brand{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;}
+.hdr-logo-brand em{color:var(--r);font-style:normal;}
+.hdr-right{text-align:right;position:relative;z-index:1;}
+.hdr-right h1{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;text-transform:uppercase;}
+.hdr-right p{font-size:12px;color:var(--w2);margin-top:3px;}
+.hdr-date{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:2.5px;color:var(--r);text-transform:uppercase;margin-top:5px;}
+
+/* HERO BAND */
+.hband{background:var(--r);padding:48px 56px;position:relative;overflow:hidden;}
+.hband::before{content:'MASTERFIT';position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  font-family:'Bebas Neue',sans-serif;font-size:140px;color:rgba(0,0,0,.1);white-space:nowrap;pointer-events:none;}
+.hband-in{position:relative;z-index:1;max-width:700px;}
+.hband-in h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,5vw,62px);
+  line-height:.9;text-transform:uppercase;letter-spacing:-1px;margin-bottom:14px;}
+.hband-in p{font-size:15px;line-height:1.75;opacity:.92;max-width:580px;}
+
+/* SECTIONS */
+section{padding:52px 56px;border-bottom:1px solid var(--g1);}
+.stag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:5px;color:var(--r);text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;}
+.stag::before{content:'';display:block;width:22px;height:1px;background:var(--r);}
+.sh{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,48px);
+  text-transform:uppercase;letter-spacing:-0.5px;margin-bottom:20px;line-height:.95;}
+.sh em{color:var(--r);font-style:normal;}
+
+/* SUMMARY STATS */
+.summary-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:32px;}
+.ss-item{background:var(--d2);padding:24px;text-align:center;border-top:3px solid var(--r);}
+.ss-val{font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;color:var(--wh);}
+.ss-val em{color:var(--r);font-style:normal;}
+.ss-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--w3);margin-top:6px;}
+
+/* OPPORTUNITY STRIP */
+.opp-strip{background:var(--d2);border-left:4px solid var(--r);padding:24px 28px;
+  margin-bottom:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;}
+.opp-item{}
+.opp-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--r);margin-bottom:6px;}
+.opp-text{font-size:13px;color:var(--w2);line-height:1.7;}
+.opp-text strong{color:var(--wh);}
+
+/* PHASES */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.phase{background:var(--d2);overflow:hidden;}
+.ph-head{padding:20px 22px;position:relative;}
+.ph-num{font-family:'Bebas Neue',sans-serif;font-size:72px;color:rgba(255,255,255,.04);
+  position:absolute;right:14px;top:10px;line-height:1;}
+.ph-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:5px;}
+.ph1 .ph-head{border-top:3px solid #4ADE80;}
+.ph1 .ph-tag{color:#4ADE80;}
+.ph2 .ph-head{border-top:3px solid var(--r);}
+.ph2 .ph-tag{color:var(--r);}
+.ph3 .ph-head{border-top:3px solid #FCD34D;}
+.ph3 .ph-tag{color:#FCD34D;}
+.ph-name{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:-0.5px;line-height:1;}
+.ph-body{padding:0 22px 22px;}
+.ph-item{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--g1);}
+.ph-item:last-child{border-bottom:none;}
+.phi-icon{font-size:16px;flex-shrink:0;width:22px;text-align:center;margin-top:2px;}
+.phi-t{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.phi-d{font-size:12px;color:var(--w2);line-height:1.5;}
+
+/* PRICING */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8px;}
+.pc{background:var(--d2);border:1px solid var(--g2);overflow:hidden;position:relative;
+  display:flex;flex-direction:column;}
+.pc.feat{border-color:var(--r);background:rgba(200,0,10,.05);}
+.pc-ribbon{background:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:10px;
+  font-weight:700;letter-spacing:2.5px;text-align:center;padding:6px;text-transform:uppercase;}
+.pc-head{padding:24px 22px 16px;}
+.pc-tier{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--w3);margin-bottom:4px;}
+.pc-name{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:-0.5px;margin-bottom:4px;}
+.pc-desc{font-size:12px;color:var(--w2);line-height:1.6;}
+
+/* Price */
+.pc-price{background:var(--d3);padding:16px 22px;border-top:1px solid var(--g1);}
+.pcp-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--w3);margin-bottom:8px;}
+.pcp-main{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1;color:var(--wh);}
+.pcp-main sup{font-size:20px;vertical-align:super;line-height:0;}
+.pcp-cop{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+  color:var(--w3);letter-spacing:1px;margin-bottom:10px;}
+.pcp-upgrade{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);
+  padding:9px 12px;margin-bottom:10px;}
+.pcp-upgrade-l{font-size:10px;color:var(--w3);letter-spacing:1px;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;margin-bottom:3px;}
+.pcp-upgrade-v{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:#4ADE80;}
+.pcp-cuotas{border-top:1px solid var(--g2);padding-top:10px;}
+.pcp-ct{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--w3);margin-bottom:6px;}
+.pcp-row{display:flex;justify-content:space-between;align-items:center;
+  padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.pcp-row:last-child{border-bottom:none;}
+.pcp-rn{font-size:12px;color:var(--w2);}
+.pcp-rv{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--r);}
+
+/* Annual costs */
+.pc-annual{background:rgba(200,0,10,.04);border-top:1px solid rgba(200,0,10,.15);
+  padding:14px 22px;}
+.pca-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--r);margin-bottom:8px;}
+.pca-row{display:flex;justify-content:space-between;align-items:center;
+  padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.pca-row:last-child{border-bottom:none;}
+.pca-n{font-size:11px;color:var(--w2);}
+.pca-v{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--w2);}
+.pca-total{display:flex;justify-content:space-between;align-items:center;
+  padding-top:8px;margin-top:4px;border-top:1px solid var(--g2);}
+.pca-tn{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;color:var(--w3);}
+.pca-tv{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--r);}
+
+/* Feats */
+.pc-feats{padding:14px 22px 20px;flex:1;}
+.pc-feats-t{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--w3);margin-bottom:10px;}
+.pf-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.04);}
+.pf-item:last-child{border-bottom:none;}
+.pf-ic{font-size:13px;flex-shrink:0;width:18px;margin-top:1px;text-align:center;}
+.pf-n{font-size:13px;color:var(--wh);line-height:1.5;}
+.pf-d{font-size:11px;color:var(--w3);margin-top:1px;line-height:1.4;}
+
+.pc-btn{padding:14px;background:transparent;border-top:1px solid var(--g2);
+  border-left:none;border-right:none;border-bottom:none;color:var(--wh);
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;width:100%;}
+.pc-btn:hover,.pc.feat .pc-btn{background:var(--r);border-color:var(--r);}
+
+/* Upgrade path */
+.up-path{display:flex;align-items:stretch;margin-top:8px;overflow-x:auto;gap:0;}
+.up-node{background:var(--d2);border:1px solid var(--g2);padding:20px 22px;flex:1;min-width:180px;}
+.up-node.on{border-color:var(--r);background:rgba(200,0,10,.05);}
+.un-phase{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;color:var(--w3);margin-bottom:5px;}
+.un-name{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:-0.5px;margin-bottom:8px;}
+.un-pay{font-size:13px;color:var(--w2);line-height:1.7;}
+.un-pay strong{color:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;}
+.un-pay .acc{color:#4ADE80;font-size:11px;display:block;margin-top:3px;}
+.up-arrow{display:flex;align-items:center;justify-content:center;
+  padding:0 10px;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--r);flex-shrink:0;}
+.up-total{background:var(--r);padding:20px 22px;flex:1;min-width:160px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.ut-l{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;opacity:.8;margin-bottom:6px;}
+.ut-v{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;letter-spacing:-0.5px;}
+.ut-d{font-size:11px;opacity:.8;margin-top:4px;}
+
+/* COMPARE TABLE */
+.ct{width:100%;border-collapse:collapse;margin-top:8px;}
+.ct th{background:var(--d3);padding:11px 14px;text-align:left;
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;border-bottom:2px solid var(--r);}
+.ct th.hl{color:var(--r);text-align:center;}
+.ct td{padding:11px 14px;border-bottom:1px solid var(--g1);font-size:13px;color:var(--w2);}
+.ct tr:hover td{background:rgba(255,255,255,.015);}
+.ct td:first-child{color:var(--wh);font-weight:500;}
+.yes{color:#4ADE80;text-align:center;font-size:16px;}
+.no{color:var(--g2);text-align:center;font-size:16px;}
+.demo{color:#FCD34D;text-align:center;font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:1px;}
+.ct-sec td{background:var(--d3);color:var(--r);font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:9px 14px;}
+
+/* CALLOUT */
+.callout{padding:18px 22px;display:flex;gap:14px;align-items:flex-start;margin-top:18px;}
+.callout.green{background:rgba(22,163,74,.07);border:1px solid rgba(22,163,74,.2);}
+.callout.red{background:rgba(200,0,10,.07);border:1px solid rgba(200,0,10,.2);}
+.callout-ic{font-size:22px;flex-shrink:0;margin-top:2px;}
+.callout p{font-size:13px;color:var(--w2);line-height:1.8;}
+.callout p strong{color:var(--wh);}
+
+/* CTA */
+.cta{background:var(--r);padding:52px 56px;text-align:center;position:relative;overflow:hidden;}
+.cta::before{content:'MASTERFIT';position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;
+  font-size:160px;color:rgba(0,0,0,.1);white-space:nowrap;pointer-events:none;}
+.cta h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,64px);
+  text-transform:uppercase;line-height:.9;letter-spacing:-1px;margin-bottom:12px;
+  position:relative;z-index:1;}
+.cta p{font-size:14px;opacity:.9;max-width:440px;margin:0 auto 22px;
+  position:relative;z-index:1;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  position:relative;z-index:1;}
+.btn-w{padding:14px 36px;background:var(--wh);color:var(--r);border:none;
+  font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.btn-wa{padding:14px 36px;background:transparent;color:var(--wh);
+  border:2px solid rgba(255,255,255,.4);font-family:'Barlow Condensed',sans-serif;
+  font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;cursor:pointer;}
+
+/* FOOTER */
+.foot{background:var(--d1);padding:22px 56px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--g1);}
+.foot-brand{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;}
+.foot-brand em{color:var(--r);font-style:normal;}
+.foot-info{font-size:11px;color:var(--w3);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hdr,.hband,section,.cta,.foot{padding-left:18px;padding-right:18px;}
+  .hdr{flex-direction:column;gap:12px;text-align:center;}
+  .hdr-right{text-align:center;}
+  .summary-stats,.phases,.plan-grid,.opp-strip{grid-template-columns:1fr;}
+  .up-path{flex-direction:column;}
+  .up-arrow{transform:rotate(90deg);}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-logo">
+    <div class="hdr-logo-name">Estrategia &amp; Desarrollo Digital</div>
+    <div class="hdr-logo-brand">PROPUESTA <em>MASTER FIT</em></div>
+  </div>
+  <div class="hdr-right">
+    <h1>Sistema Digital Integral</h1>
+    <p>Sitio web · Portal de miembros · Acceso QR · Gamificación</p>
+    <div class="hdr-date">Marzo 2026 · Confidencial · Válida 30 días</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hband">
+  <div class="hband-in">
+    <h2>EL SISTEMA DIGITAL<br>QUE MASTER FIT<br>SE MERECE</h2>
+    <p>Una plataforma web de nivel nacional, construida específicamente para la cadena Master Fit: sus sedes, sus miembros y su expansión. Lo que las grandes cadenas tienen — al alcance de un gimnasio que piensa en grande.</p>
+  </div>
+</div>
+
+<!-- RESUMEN EJECUTIVO -->
+<section style="background:var(--d1);">
+  <div class="stag">Resumen ejecutivo</div>
+  <h2 class="sh">LO QUE SE <em>CONSTRUYÓ</em></h2>
+
+  <div class="summary-stats">
+    <div class="ss-item"><div class="ss-val">7</div><div class="ss-label">Páginas internas</div></div>
+    <div class="ss-item"><div class="ss-val">4</div><div class="ss-label">Sedes integradas</div></div>
+    <div class="ss-item"><div class="ss-val">100<em>%</em></div><div class="ss-label">Mobile optimizado</div></div>
+    <div class="ss-item"><div class="ss-val">3</div><div class="ss-label">Fases de entrega</div></div>
+  </div>
+
+  <div class="opp-strip">
+    <div class="opp-item">
+      <div class="opp-label">El mercado</div>
+      <div class="opp-text">Colombia es el <strong>4.° país más fitness de América Latina</strong>. El sector mueve US$400M anuales. Smart Fit abrió 30 sedes en 2025. El momento de posicionar Master Fit digitalmente es <strong>ahora</strong>.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-label">La oportunidad</div>
+      <div class="opp-text">Ninguna cadena en el Magdalena Medio ofrece <strong>sistema de acceso QR multisede, portal del miembro y gamificación</strong> integrados. Master Fit puede ser el primero — y el referente.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-label">Lo que se entrega</div>
+      <div class="opp-text">Un sistema que trabaja <strong>24/7 sin personal adicional</strong>: recibe inscripciones, cobra membresías, gestiona el acceso y fideliza miembros — todo desde el celular del cliente.</div>
+    </div>
+  </div>
+
+  <p style="font-size:14px;color:var(--w2);line-height:1.8;max-width:700px;">
+    Se desarrolló desde cero el ecosistema digital completo de Master Fit: diseño premium, fotos reales del gimnasio, sistema de acceso QR multisede, portal del miembro con seguimiento de asistencia, gamificación con desafíos y ranking, y un flujo de inscripción autogestionado que convierte visitantes en miembros sin intervención humana.
+  </p>
+</section>
+
+<!-- LAS 3 FASES -->
+<section>
+  <div class="stag">El proyecto en detalle</div>
+  <h2 class="sh">TRES FASES, <em>UN SOLO SISTEMA</em></h2>
+  <p style="font-size:14px;color:var(--w2);line-height:1.8;max-width:680px;margin-bottom:28px;">Cada fase funciona sola y se construye sobre la anterior. Lo que se paga en una fase se descuenta completamente al pasar a la siguiente.</p>
+
+  <div class="phases">
+    <div class="phase ph1">
+      <div class="ph-head">
+        <div class="ph-num">1</div>
+        <div class="ph-tag">Fase 1 · Entrega inmediata</div>
+        <div class="ph-name">El sitio web completo</div>
+      </div>
+      <div class="ph-body">
+        <div class="ph-item"><div class="phi-icon">🖥️</div><div><div class="phi-t">7 páginas internas</div><div class="phi-d">Inicio, Sedes, Programas, Planes, Acceso QR, Mi Portal, Desafíos</div></div></div>
+        <div class="ph-item"><div class="phi-icon">📍</div><div><div class="phi-t">4 sedes con info completa</div><div class="phi-d">La Dorada, Puerto Boyacá, Rionegro, Bogotá Salitre — fotos, horarios, clases</div></div></div>
+        <div class="ph-item"><div class="phi-icon">📱</div><div><div class="phi-t">100% optimizado mobile</div><div class="phi-d">Diseño responsive impecable en Android e iPhone</div></div></div>
+        <div class="ph-item"><div class="phi-icon">📝</div><div><div class="phi-t">Inscripción autogestionada</div><div class="phi-d">El cliente elige plan, llena sus datos y recibe notificación — sin ir a la sede</div></div></div>
+        <div class="ph-item"><div class="phi-icon">🔑</div><div><div class="phi-t">Demo QR multisede</div><div class="phi-d">El cliente ve el sistema funcionando. Se activa con datos reales en Fase 2</div></div></div>
+        <div class="ph-item"><div class="phi-icon">🏆</div><div><div class="phi-t">Gamificación y desafíos</div><div class="phi-d">Retos mensuales, ranking por sede, barras de progreso — conectado a datos reales en Fase 2</div></div></div>
+        <div class="ph-item"><div class="phi-icon">👤</div><div><div class="phi-t">Portal del miembro</div><div class="phi-d">Asistencia, plan vigente, racha activa, promociones — datos reales en Fase 2</div></div></div>
+      </div>
+    </div>
+
+    <div class="phase ph2">
+      <div class="ph-head">
+        <div class="ph-num">2</div>
+        <div class="ph-tag">Fase 2 · 3 a 4 semanas</div>
+        <div class="ph-name">El sistema real</div>
+      </div>
+      <div class="ph-body">
+        <div class="ph-item"><div class="phi-icon">🗄️</div><div><div class="phi-t">Base de datos de miembros</div><div class="phi-d">Cada cliente guardado: plan, sede, historial de visitas, estado de membresía</div></div></div>
+        <div class="ph-item"><div class="phi-icon">🔑</div><div><div class="phi-t">QR real y validado</div><div class="phi-d">La recepción escanea — aparece nombre, foto y estado del plan en 2 segundos</div></div></div>
+        <div class="ph-item"><div class="phi-icon">💳</div><div><div class="phi-t">Pagos online PSE + tarjeta</div><div class="phi-d">El cliente paga su membresía desde el celular. El dinero llega directo al gimnasio</div></div></div>
+        <div class="ph-item"><div class="phi-icon">🖥️</div><div><div class="phi-t">Panel de administración</div><div class="phi-d">Log de ingresos por sede, gestión de miembros, historial de pagos</div></div></div>
+        <div class="ph-item"><div class="phi-icon">📧</div><div><div class="phi-t">Correos automáticos</div><div class="phi-d">Bienvenida, aviso 5 días antes de vencer, confirmación de pago — solos, sin tocar nada</div></div></div>
+        <div class="ph-item"><div class="phi-icon">👤</div><div><div class="phi-t">Portal del miembro real</div><div class="phi-d">Asistencia, días restantes y renovación conectados a la base de datos real</div></div></div>
+      </div>
+    </div>
+
+    <div class="phase ph3">
+      <div class="ph-head">
+        <div class="ph-num">3</div>
+        <div class="ph-tag">Fase 3 · 2 a 3 meses</div>
+        <div class="ph-name">El ecosistema</div>
+      </div>
+      <div class="ph-body">
+        <div class="ph-item"><div class="phi-icon">📅</div><div><div class="phi-t">Reserva de clases online</div><div class="phi-d">El cliente reserva su puesto desde el celular. Control de cupos por clase y sede</div></div></div>
+        <div class="ph-item"><div class="phi-icon">📲</div><div><div class="phi-t">App instalable en el celular</div><div class="phi-d">El cliente la instala como cualquier app — sin pasar por Play Store ni App Store</div></div></div>
+        <div class="ph-item"><div class="phi-icon">💬</div><div><div class="phi-t">WhatsApp automático</div><div class="phi-d">"Tu plan vence en 3 días", "Bienvenido", "Tu pago fue exitoso" — sin intervención</div></div></div>
+        <div class="ph-item"><div class="phi-icon">📊</div><div><div class="phi-t">Tablero de datos por sede</div><div class="phi-d">Ingresos, planes más vendidos, horarios de mayor asistencia — datos reales en tiempo real</div></div></div>
+        <div class="ph-item"><div class="phi-icon">🔔</div><div><div class="phi-t">Notificaciones push</div><div class="phi-d">"Hoy hay HIIT a las 6pm" — llega al celular del cliente sin que abra nada</div></div></div>
+        <div class="ph-item"><div class="phi-icon">🗺️</div><div><div class="phi-t">Posicionamiento en Google</div><div class="phi-d">Master Fit aparece primero cuando buscan "gym en La Dorada" o "gimnasio Rionegro"</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section style="background:var(--d1);">
+  <div class="stag">Inversión</div>
+  <h2 class="sh">PLANES Y <em>FORMAS DE PAGO</em></h2>
+  <p style="font-size:14px;color:var(--w2);line-height:1.8;max-width:680px;margin-bottom:28px;">
+    Sin cuotas de más de 3 meses. Sin intereses. <strong style="color:var(--wh);">Todo lo que se pague en una fase se descuenta al pasar a la siguiente.</strong> Los costos anuales de plataformas y dominio están incluidos en la estimación del primer año.
+  </p>
+
+  <div class="plan-grid">
+
+    <!-- FASE 1 -->
+    <div class="pc">
+      <div class="pc-head">
+        <div class="pc-tier">Fase 1 · Entrega inmediata</div>
+        <div class="pc-name">Esencial</div>
+        <div class="pc-desc">El sitio completo publicado con dominio propio. Listo para recibir clientes desde el primer día.</div>
+      </div>
+      <div class="pc-price">
+        <div class="pcp-label">Inversión de desarrollo</div>
+        <div class="pcp-main"><sup>$</sup>1.200.000</div>
+        <div class="pcp-cop">COP</div>
+        <div class="pcp-cuotas">
+          <div class="pcp-ct">Formas de pago</div>
+          <div class="pcp-row"><div class="pcp-rn">Pago único</div><div class="pcp-rv">$1.200.000</div></div>
+          <div class="pcp-row"><div class="pcp-rn">2 cuotas sin intereses</div><div class="pcp-rv">2 × $600.000</div></div>
+          <div class="pcp-row" style="padding-top:4px;"><div class="pcp-rn" style="font-size:11px;color:var(--w3);">Cuota 1 al firmar · Cuota 2 al publicar</div></div>
+        </div>
+      </div>
+      <div class="pc-annual">
+        <div class="pca-label">Costo plataformas año 1</div>
+        <div class="pca-row"><div class="pca-n">Dominio masterfit.com.co</div><div class="pca-v">~$60.000/año</div></div>
+        <div class="pca-row"><div class="pca-n">Hosting web (plan básico)</div><div class="pca-v">~$240.000/año</div></div>
+        <div class="pca-total"><div class="pca-tn">Total anual plataformas</div><div class="pca-tv">~$300.000/año</div></div>
+      </div>
+      <div class="pc-feats">
+        <div class="pc-feats-t">Incluye en esta fase</div>
+        <div class="pf-item"><div class="pf-ic">✅</div><div><div class="pf-n">Sitio web 7 páginas completo</div><div class="pf-d">Diseño premium con fotos reales del gimnasio y logo oficial</div></div></div>
+        <div class="pf-item"><div class="pf-ic">✅</div><div><div class="pf-n">4 sedes con info completa</div><div class="pf-d">Horarios, fotos, programas y contacto por sede</div></div></div>
+        <div class="pf-item"><div class="pf-ic">✅</div><div><div class="pf-n">Formulario de inscripción online</div><div class="pf-d">El interesado elige plan y recibe notificación WhatsApp</div></div></div>
+        <div class="pf-item"><div class="pf-ic">✅</div><div><div class="pf-n">Demo QR + Portal + Gamificación</div><div class="pf-d">Visual y funcional. Se conecta a datos reales en Fase 2</div></div></div>
+        <div class="pf-item"><div class="pf-ic">✅</div><div><div class="pf-n">Publicación y configuración</div><div class="pf-d">Dominio, hosting y puesta en línea incluidos</div></div></div>
+        <div class="pf-item"><div class="pf-ic">✅</div><div><div class="pf-n">1 mes de ajustes sin costo</div><div class="pf-d">Cambios de textos, fotos u horarios después de publicar</div></div></div>
+      </div>
+      <button class="pc-btn" onclick="window.open('https://wa.me/573507989276?text=Hola%2C%20quiero%20iniciar%20con%20el%20Plan%20Esencial%20de%20Master%20Fit')">Iniciar con este plan →</button>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="pc feat">
+      <div class="pc-ribbon">★ El sistema completo y funcional</div>
+      <div class="pc-head">
+        <div class="pc-tier">Fase 2 · 3 a 4 semanas</div>
+        <div class="pc-name">Profesional</div>
+        <div class="pc-desc">Todo funcionando de verdad — QR real, cobros online, base de datos de miembros y panel admin.</div>
+      </div>
+      <div class="pc-price">
+        <div class="pcp-label">Inversión total acumulada</div>
+        <div class="pcp-main"><sup>$</sup>2.400.000</div>
+        <div class="pcp-cop">COP</div>
+        <div class="pcp-upgrade">
+          <div class="pcp-upgrade-l">Si ya tienes la Fase 1, solo pagas:</div>
+          <div class="pcp-upgrade-v">$1.200.000 adicionales</div>
+        </div>
+        <div class="pcp-cuotas">
+          <div class="pcp-ct">Formas de pago (valor adicional)</div>
+          <div class="pcp-row"><div class="pcp-rn">Pago único</div><div class="pcp-rv">$1.200.000</div></div>
+          <div class="pcp-row"><div class="pcp-rn">3 cuotas sin intereses</div><div class="pcp-rv">3 × $400.000</div></div>
+          <div class="pcp-row" style="padding-top:4px;"><div class="pcp-rn" style="font-size:11px;color:var(--w3);">Al inicio · Al mes 1 · Al entregar</div></div>
+        </div>
+      </div>
+      <div class="pc-annual">
+        <div class="pca-label">Costo plataformas año 1</div>
+        <div class="pca-row"><div class="pca-n">Dominio + Hosting web</div><div class="pca-v">~$300.000/año</div></div>
+        <div class="pca-row"><div class="pca-n">Servidor backend + base de datos</div><div class="pca-v">~$360.000/año</div></div>
+        <div class="pca-row"><div class="pca-n">Pasarela de pago (Wompi)</div><div class="pca-v">2.9% por transacción online</div></div>
+        <div class="pca-total"><div class="pca-tn">Total plataformas año 1</div><div class="pca-tv">~$660.000/año</div></div>
+      </div>
+      <div class="pc-feats">
+        <div class="pc-feats-t">Todo de la Fase 1, más:</div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">Base de datos real de miembros</div><div class="pf-d">Cada cliente registrado con plan, sede y visitas</div></div></div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">QR real validado por sede</div><div class="pf-d">Recepción escanea — nombre y plan en pantalla al instante</div></div></div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">Cobros online PSE + tarjeta</div><div class="pf-d">El miembro paga desde el celular sin ir a la sede</div></div></div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">Panel de administración</div><div class="pf-d">Log de ingresos, gestión de miembros y pagos por sede</div></div></div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">Correos automáticos</div><div class="pf-d">Bienvenida, vencimiento próximo y confirmación de pago</div></div></div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">Soporte técnico 2 meses</div></div></div>
+      </div>
+      <button class="pc-btn" onclick="window.open('https://wa.me/573507989276?text=Hola%2C%20quiero%20iniciar%20con%20el%20Plan%20Profesional%20de%20Master%20Fit')">Iniciar con este plan →</button>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="pc">
+      <div class="pc-head">
+        <div class="pc-tier">Fase 3 · 2 a 3 meses</div>
+        <div class="pc-name">Total</div>
+        <div class="pc-desc">App en el celular, reserva de clases, WhatsApp automático y tablero de inteligencia de negocio.</div>
+      </div>
+      <div class="pc-price">
+        <div class="pcp-label">Inversión total acumulada</div>
+        <div class="pcp-main"><sup>$</sup>4.500.000</div>
+        <div class="pcp-cop">COP</div>
+        <div class="pcp-upgrade">
+          <div class="pcp-upgrade-l">Si ya tienes las Fases 1 y 2, pagas:</div>
+          <div class="pcp-upgrade-v">$2.100.000 adicionales</div>
+        </div>
+        <div class="pcp-cuotas">
+          <div class="pcp-ct">Formas de pago (valor adicional)</div>
+          <div class="pcp-row"><div class="pcp-rn">Pago único</div><div class="pcp-rv">$2.100.000</div></div>
+          <div class="pcp-row"><div class="pcp-rn">3 cuotas sin intereses</div><div class="pcp-rv">3 × $700.000</div></div>
+          <div class="pcp-row" style="padding-top:4px;"><div class="pcp-rn" style="font-size:11px;color:var(--w3);">Al inicio · Al mes 1 · Al entregar</div></div>
+        </div>
+      </div>
+      <div class="pc-annual">
+        <div class="pca-label">Costo plataformas año 1</div>
+        <div class="pca-row"><div class="pca-n">Todo lo de la Fase 2</div><div class="pca-v">~$660.000/año</div></div>
+        <div class="pca-row"><div class="pca-n">WhatsApp Business API</div><div class="pca-v">Gratis hasta 1.000 conv/mes</div></div>
+        <div class="pca-row"><div class="pca-n">Servidor dedicado</div><div class="pca-v">~$600.000/año</div></div>
+        <div class="pca-total"><div class="pca-tn">Total plataformas año 1</div><div class="pca-tv">~$1.260.000/año</div></div>
+      </div>
+      <div class="pc-feats">
+        <div class="pc-feats-t">Todo de la Fase 2, más:</div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">App instalable en el celular</div><div class="pf-d">iOS y Android — sin pasar por las tiendas de apps</div></div></div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">Reserva de clases online</div><div class="pf-d">El cliente reserva su puesto — control de cupos por salón</div></div></div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">WhatsApp automático</div><div class="pf-d">"Tu plan vence mañana" — sin escribir nada manualmente</div></div></div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">Tablero de inteligencia</div><div class="pf-d">Datos de ingresos, planes y asistencia por sede en tiempo real</div></div></div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">Posicionamiento en Google</div><div class="pf-d">Master Fit aparece primero al buscar "gym en La Dorada"</div></div></div>
+        <div class="pf-item"><div class="pf-ic">🆕</div><div><div class="pf-n">Soporte técnico 4 meses</div></div></div>
+      </div>
+      <button class="pc-btn" onclick="window.open('https://wa.me/573507989276?text=Hola%2C%20quiero%20iniciar%20con%20el%20Plan%20Total%20de%20Master%20Fit')">Iniciar con este plan →</button>
+    </div>
+  </div>
+
+  <!-- UPGRADE PATH -->
+  <div style="margin-top:24px;">
+    <div class="stag" style="margin-bottom:14px;">Camino de inversión</div>
+    <div class="up-path">
+      <div class="up-node on">
+        <div class="un-phase">Hoy · Fase 1</div>
+        <div class="un-name">Esencial</div>
+        <div class="un-pay">Pagas <strong>$1.200.000</strong><span class="acc">Sitio online esta semana</span></div>
+      </div>
+      <div class="up-arrow">→</div>
+      <div class="up-node">
+        <div class="un-phase">Cuando quieras · Fase 2</div>
+        <div class="un-name">Profesional</div>
+        <div class="un-pay">Solo <strong>$1.200.000</strong> más<span class="acc">Acumulado: $2.400.000</span></div>
+      </div>
+      <div class="up-arrow">→</div>
+      <div class="up-node">
+        <div class="un-phase">Al escalar · Fase 3</div>
+        <div class="un-name">Total</div>
+        <div class="un-pay">Solo <strong>$2.100.000</strong> más<span class="acc">Acumulado: $4.500.000</span></div>
+      </div>
+      <div class="up-arrow">→</div>
+      <div class="up-total">
+        <div class="ut-l">Máxima inversión</div>
+        <div class="ut-v">$4.500.000</div>
+        <div class="ut-d">Ecosistema digital completo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVA -->
+<section>
+  <div class="stag">Comparativa</div>
+  <h2 class="sh">QUÉ SE ACTIVA <em>EN CADA FASE</em></h2>
+  <table class="ct">
+    <thead>
+      <tr>
+        <th>Funcionalidad</th>
+        <th class="hl">Fase 1</th>
+        <th class="hl">Fase 2</th>
+        <th class="hl">Fase 3</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="ct-sec"><td colspan="4">Presencia digital</td></tr>
+      <tr><td>Sitio web con diseño premium</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Fotos reales del gimnasio y logo oficial</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>4 sedes con horarios, fotos y clases</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Dominio propio (masterfit.com.co)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Formulario de inscripción online</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr class="ct-sec"><td colspan="4">Sistema de membresías</td></tr>
+      <tr><td>Base de datos real de miembros</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>QR de acceso real y validado</td><td class="demo">DEMO</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Cobros online PSE + tarjeta</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Panel de administración por sede</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Portal del miembro con datos reales</td><td class="demo">DEMO</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Correos automáticos al miembro</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr class="ct-sec"><td colspan="4">Ecosistema avanzado</td></tr>
+      <tr><td>App instalable en el celular</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
+      <tr><td>Reserva de clases online</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
+      <tr><td>WhatsApp automático al miembro</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
+      <tr><td>Tablero de datos e inteligencia</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
+      <tr><td>Notificaciones push al celular</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
+      <tr><td>Posicionamiento en Google (SEO)</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout green">
+    <div class="callout-ic">💡</div>
+    <p><strong>Recomendación:</strong> iniciar con la Fase 1 esta semana — el sitio ya está construido y listo para publicar. En paralelo, se puede ir planeando la Fase 2. <strong>No hay mejor momento para estar presente digitalmente que antes de la apertura en Bogotá.</strong></p>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta">
+  <h2>¿ARRANCAMOS<br>ESTA SEMANA?</h2>
+  <p>El sitio ya está construido. Solo falta publicarlo y empezar a recibir clientes.</p>
+  <div class="cta-btns">
+    <a href="https://masterfitgym.netlify.app" target="_blank"><button class="btn-w">Ver el sitio →</button></a>
+    <a href="https://wa.me/573507989276?text=Hola%2C%20quiero%20arrancar%20con%20el%20proyecto%20digital%20de%20Master%20Fit" target="_blank"><button class="btn-wa">💬 Hablemos</button></a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="foot">
+  <div class="foot-brand">MASTER<em>FIT</em></div>
+  <div class="foot-info">Propuesta confidencial · Válida 30 días · Marzo 2026</div>
+  <div class="foot-info"><a href="https://masterfitgym.netlify.app" target="_blank" style="color:var(--r);font-weight:600;">masterfitgym.netlify.app ↗</a></div>
+</div>
+
+</body>
+</html>
